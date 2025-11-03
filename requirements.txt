@@ -1,0 +1,7 @@
+fastapi==0.120.4
+httpx==0.28.1
+pydantic==2.12.3
+pydantic_core==2.41.4
+PyYAML==6.0.3
+typer==0.20.0
+uvicorn==0.38.0

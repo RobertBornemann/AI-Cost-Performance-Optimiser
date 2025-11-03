@@ -1,0 +1,29 @@
+- provider: openai
+  model: gpt-4o-mini
+  input_per_1k: 0.15
+  output_per_1k: 0.6
+  latency_ms: 450
+
+- provider: openai
+  model: gpt-4o
+  input_per_1k: 2.5
+  output_per_1k: 5.0
+  latency_ms: 700
+
+- provider: anthropic
+  model: claude-3-5-sonnet
+  input_per_1k: 3.0
+  output_per_1k: 15.0
+  latency_ms: 800
+
+- provider: meta
+  model: llama-3.1-70b
+  input_per_1k: 0.8
+  output_per_1k: 0.8
+  latency_ms: 600
+
+- provider: mistral
+  model: mistral-large
+  input_per_1k: 2.0
+  output_per_1k: 6.0
+  latency_ms: 650
