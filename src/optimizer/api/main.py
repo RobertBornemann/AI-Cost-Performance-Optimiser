@@ -1,5 +1,7 @@
 from fastapi import FastAPI, HTTPException
-from ..models import RequestProfile, CostBreakdown, CacheSimInput, CacheSimResult
+from fastapi.middleware.cors import CORSMiddleware
+
+from ..models import RequestProfile, CostBreakdown, CacheSimInput, CacheSimResult, PricingEntry
 from ..pricing import load_pricing, build_index, get_price
 from ..cost_engine import estimate_cost
 from ..cache_sim import simulate_cache
@@ -9,9 +11,20 @@ PRICING_PATH = os.getenv("PRICING_PATH", "data/pricing.yml")
 
 app = FastAPI(title="AI Cost Optimizer")
 
-# Load pricing once at startup
-entries = load_pricing(PRICING_PATH)
+# CORS for local Next.js (http://localhost:3000)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+entries: list[PricingEntry] = load_pricing(PRICING_PATH)
 INDEX = build_index(entries)
+
+@app.get("/pricing", response_model=list[PricingEntry])
+def list_pricing():
+    return entries
 
 @app.post("/estimate", response_model=CostBreakdown)
 def estimate(profile: RequestProfile):
